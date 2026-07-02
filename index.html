@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SyncSpace Cloud</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet" />
+  <style>
+    :root,[data-theme="light"]{--text-xs:clamp(.75rem,.7rem + .25vw,.875rem);--text-sm:clamp(.875rem,.8rem + .35vw,1rem);--text-base:clamp(1rem,.95rem + .25vw,1.125rem);--text-lg:clamp(1.125rem,1rem + .75vw,1.5rem);--text-xl:clamp(1.5rem,1.2rem + 1.25vw,2.25rem);--space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-5:1.25rem;--space-6:1.5rem;--space-8:2rem;--space-10:2.5rem;--space-12:3rem;--color-bg:#f7f6f2;--color-surface:#fbfbf9;--color-surface-2:#f3f0ec;--color-offset:#edeae5;--color-border:#d4d1ca;--color-text:#28251d;--color-muted:#6f6d67;--color-faint:#a7a49d;--color-primary:#01696f;--color-primary-hover:#0c4e54;--color-primary-soft:#d8e8e6;--color-success:#437a22;--color-error:#a12c7b;--radius-md:.85rem;--radius-lg:1.1rem;--radius-xl:1.5rem;--radius-full:999px;--shadow-sm:0 1px 2px rgba(20,17,12,.06);--shadow-md:0 8px 24px rgba(20,17,12,.08);--shadow-lg:0 24px 60px rgba(20,17,12,.14);--font-body:'Satoshi','Inter',sans-serif;--font-display:'General Sans','Satoshi',sans-serif;--sidebar-w:288px}
+    [data-theme="dark"]{--color-bg:#171614;--color-surface:#1c1b19;--color-surface-2:#23211f;--color-offset:#2a2825;--color-border:#393836;--color-text:#e5e1d8;--color-muted:#aca79f;--color-faint:#7d7972;--color-primary:#4f98a3;--color-primary-hover:#66acb5;--color-primary-soft:#253639;--color-success:#8ec766;--color-error:#d163a7;--shadow-sm:0 1px 2px rgba(0,0,0,.18);--shadow-md:0 10px 26px rgba(0,0,0,.28);--shadow-lg:0 24px 60px rgba(0,0,0,.38)}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0} html,body{height:100%;overflow:hidden;-webkit-font-smoothing:antialiased} body{font-family:var(--font-body);font-size:var(--text-base);line-height:1.55;background:var(--color-bg);color:var(--color-text)} img,svg{display:block;max-width:100%} button,input,select,textarea{font:inherit;color:inherit} button{cursor:pointer;border:none;background:none} a{color:inherit;text-decoration:none} :focus-visible{outline:2px solid var(--color-primary);outline-offset:3px;border-radius:.5rem}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .app{display:grid;grid-template-columns:var(--sidebar-w) 1fr;height:100dvh}.sidebar{background:linear-gradient(180deg,var(--color-surface),var(--color-surface-2));border-right:1px solid color-mix(in oklab,var(--color-text) 12%, transparent);padding:var(--space-6);display:flex;flex-direction:column;gap:var(--space-6);overflow:auto}.main-shell{min-width:0}.main{height:calc(100dvh - 84px);overflow:auto;padding:0 0 var(--space-10)}
+    .brand,.header,.stack,.row,.nav button,.sync-pill,.stat-line,.toolbar,.task-item,.habit-item,.entry-row,.auth-card,.status-card,.device-row{display:flex;align-items:center}.brand,.header,.row,.card-head,.kicker{justify-content:space-between}.brand{gap:var(--space-4)}.brand-mark{display:flex;align-items:center;gap:var(--space-3)}
+    .logo{width:2.6rem;height:2.6rem;border-radius:.95rem;background:linear-gradient(135deg,var(--color-primary-soft),transparent),var(--color-offset);display:grid;place-items:center;border:1px solid color-mix(in oklab,var(--color-primary) 18%, var(--color-border));box-shadow:var(--shadow-sm)}
+    .brand h1{font-family:var(--font-display);font-size:var(--text-lg);font-weight:700;letter-spacing:-.03em;line-height:1.02}.muted{color:var(--color-muted)}.faint{color:var(--color-faint)}
+    .icon-btn,.theme-btn{width:44px;height:44px;border-radius:var(--radius-full);display:grid;place-items:center;background:var(--color-surface);border:1px solid color-mix(in oklab,var(--color-text) 10%, transparent)}
+    .nav{display:grid;gap:var(--space-2)}.nav button{gap:var(--space-3);justify-content:flex-start;text-align:left;min-height:44px;padding:.9rem 1rem;border-radius:var(--radius-md);font-size:var(--text-sm);font-weight:700;color:var(--color-muted)}.nav button.active,.nav button:hover{background:color-mix(in oklab,var(--color-primary) 8%, var(--color-surface));color:var(--color-text)}
+    .panel,.hero-main,.hero-side,.metric,.auth-card,.status-card{background:var(--color-surface);border:1px solid color-mix(in oklab,var(--color-text) 10%, transparent);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm)}
+    .chip,.pill{display:inline-flex;align-items:center;padding:.28rem .68rem;border-radius:var(--radius-full);font-size:var(--text-xs);font-weight:700}.chip{background:var(--color-primary-soft);color:var(--color-primary)}.pill{background:var(--color-offset);color:var(--color-muted)}
+    .sidebar-card{padding:var(--space-4);background:color-mix(in oklab,var(--color-surface) 88%, var(--color-primary) 12%);border:1px solid color-mix(in oklab,var(--color-text) 10%, transparent);border-radius:var(--radius-lg)}
+    .sidebar-card p{margin-top:var(--space-2);font-size:var(--text-sm);color:var(--color-muted)}
+    .header{position:sticky;top:0;z-index:20;padding:var(--space-5) var(--space-6);background:color-mix(in oklab,var(--color-bg) 84%, transparent);backdrop-filter:blur(18px);border-bottom:1px solid color-mix(in oklab,var(--color-text) 10%, transparent);gap:var(--space-4)}
+    .searchbar{display:flex;align-items:center;gap:var(--space-3);flex:1;max-width:36rem;padding:.85rem 1rem;border-radius:var(--radius-full);background:var(--color-surface);border:1px solid color-mix(in oklab,var(--color-text) 10%, transparent)} .searchbar input{flex:1;border:none;outline:none;background:transparent}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:44px;padding:.8rem 1rem;border-radius:var(--radius-md);font-size:var(--text-sm);font-weight:700;transition:all 180ms cubic-bezier(.16,1,.3,1)} .btn:hover{transform:translateY(-1px)} .btn-primary{background:var(--color-primary);color:#f9f8f4}.btn-primary:hover{background:var(--color-primary-hover)} .btn-secondary{background:var(--color-surface);border:1px solid color-mix(in oklab,var(--color-text) 12%, transparent)} .btn-ghost{color:var(--color-muted)} .btn-danger{background:var(--color-error);color:white}
+    .view{display:none;padding:var(--space-6)} .view.active{display:block}.hero{display:grid;grid-template-columns:1.35fr .95fr;gap:var(--space-6)} .hero-main{padding:var(--space-6);background:radial-gradient(circle at top right,color-mix(in oklab,var(--color-primary) 16%, transparent),transparent 38%),radial-gradient(circle at bottom left,color-mix(in oklab,var(--color-success) 10%, transparent),transparent 28%),var(--color-surface)} .hero-side{padding:var(--space-6);display:grid;gap:var(--space-4)} .eyebrow{font-size:var(--text-xs);letter-spacing:.12em;text-transform:uppercase;color:var(--color-muted);font-weight:700}
+    h2{margin-top:var(--space-3);font-family:var(--font-display);font-size:var(--text-xl);line-height:1.02;letter-spacing:-.04em;max-width:14ch} p{max-width:68ch}.hero-main p{margin-top:var(--space-4);color:var(--color-muted)} .hero-actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-5)}
+    .metrics,.grid.two,.split{display:grid;gap:var(--space-4);margin-top:var(--space-6)} .metrics{grid-template-columns:repeat(4,minmax(0,1fr))}.grid.two,.split{grid-template-columns:1.1fr .9fr}.grid.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4);margin-top:var(--space-6)} .metric{padding:var(--space-5)} .metric h3{font-size:var(--text-sm);color:var(--color-muted)} .metric strong{display:block;margin-top:var(--space-3);font-size:var(--text-xl);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+    .card-head{display:flex;align-items:flex-start;gap:var(--space-4);padding:var(--space-5);border-bottom:1px solid color-mix(in oklab,var(--color-text) 8%, transparent)} .card-head h3{font-family:var(--font-display);font-size:var(--text-lg);letter-spacing:-.02em}.card-body{padding:var(--space-5)}
+    .list{display:grid;gap:var(--space-3)} .task-item,.habit-item,.entry-row,.device-row,.stat-line{gap:var(--space-3);padding:.96rem 1rem;border-radius:var(--radius-md);background:var(--color-surface-2);border:1px solid color-mix(in oklab,var(--color-text) 6%, transparent)} .task-item,.habit-item,.entry-row{display:grid;grid-template-columns:auto 1fr auto;align-items:start} input[type="checkbox"]{width:1.15rem;height:1.15rem;margin-top:.2rem;accent-color:var(--color-primary)}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4)} .field{display:grid;gap:var(--space-2)} .field label{font-size:var(--text-sm);font-weight:700} .field input,.field select,.field textarea,.auth-card input{min-height:44px;padding:.85rem .95rem;border-radius:var(--radius-md);border:1px solid color-mix(in oklab,var(--color-text) 12%, transparent);background:var(--color-surface-2);outline:none} .field textarea{min-height:110px;resize:vertical}
+    .toolbar{gap:var(--space-3);flex-wrap:wrap}.progress{height:.75rem;border-radius:999px;background:var(--color-offset);overflow:hidden}.progress > span{display:block;height:100%;background:linear-gradient(90deg,var(--color-primary),color-mix(in oklab,var(--color-primary) 65%, white));width:0%}
+    .calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--space-2)} .calendar .cell{padding:.8rem;border-radius:.8rem;background:var(--color-surface-2);min-height:84px;border:1px solid color-mix(in oklab,var(--color-text) 6%, transparent);display:grid;align-content:start;gap:.35rem}.calendar .today{outline:2px solid color-mix(in oklab,var(--color-primary) 40%, transparent)}
+    .table{width:100%;border-collapse:collapse;font-size:var(--text-sm)} .table th,.table td{padding:.95rem .75rem;border-bottom:1px solid color-mix(in oklab,var(--color-text) 8%, transparent);text-align:left;vertical-align:top}.table th{color:var(--color-muted);font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.08em}
+    .heatmap{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.45rem}.heat{aspect-ratio:1;border-radius:.75rem;background:var(--color-offset);display:grid;place-items:center;font-size:var(--text-xs);color:var(--color-muted)}.heat.done{background:color-mix(in oklab,var(--color-success) 75%, var(--color-surface));color:white}
+    .auth-shell{display:grid;place-items:center;min-height:100dvh;padding:var(--space-6)} .auth-card{max-width:34rem;width:100%;padding:var(--space-6);display:grid;gap:var(--space-4)} .auth-card h2{max-width:none;margin-top:0}.status-line{font-size:var(--text-sm);color:var(--color-muted)}
+    .overlay{position:fixed;inset:0;background:color-mix(in oklab,var(--color-bg) 75%, transparent);backdrop-filter:blur(8px);display:none;place-items:center;z-index:40;padding:var(--space-4)} .overlay.open{display:grid}.modal{max-width:48rem;width:100%;background:var(--color-surface);border-radius:var(--radius-xl);border:1px solid color-mix(in oklab,var(--color-text) 10%, transparent);box-shadow:var(--shadow-lg);padding:var(--space-6)}
+    .toast{position:fixed;right:1rem;bottom:1rem;background:var(--color-text);color:var(--color-bg);padding:.92rem 1rem;border-radius:var(--radius-md);box-shadow:var(--shadow-lg);opacity:0;transform:translateY(10px);pointer-events:none;transition:all 180ms cubic-bezier(.16,1,.3,1);z-index:50}.toast.show{opacity:1;transform:translateY(0)}
+    .mobile-nav,.fab{display:none}
+    @media (max-width:1180px){.hero,.grid.two,.split{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:1fr}}
+    @media (max-width:860px){html,body{overflow:auto}.app{grid-template-columns:1fr;height:auto;min-height:100dvh}.sidebar{display:none;position:fixed;inset:0 auto 0 0;width:min(84vw,320px);z-index:35;box-shadow:var(--shadow-lg)}.sidebar.open{display:flex}.header{padding:var(--space-4)}.view{padding:var(--space-4)}.main{height:auto;overflow:visible;padding-bottom:6rem}.metrics,.form-grid{grid-template-columns:1fr}.mobile-nav{display:grid;grid-template-columns:repeat(5,1fr);position:sticky;bottom:0;background:color-mix(in oklab,var(--color-bg) 92%, transparent);backdrop-filter:blur(16px);border-top:1px solid color-mix(in oklab,var(--color-text) 10%, transparent);padding:.45rem;z-index:22}.mobile-nav button{min-height:54px;border-radius:1rem;font-size:.72rem;color:var(--color-muted)}.mobile-nav button.active{background:var(--color-surface);color:var(--color-text)}.fab{display:grid;place-items:center;position:fixed;right:1rem;bottom:5.4rem;width:58px;height:58px;border-radius:50%;background:var(--color-primary);color:#f9f8f4;box-shadow:var(--shadow-lg);z-index:30}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="sr-only">Skip to content</a>
+
+  <section class="auth-shell" id="authShell">
+    <div class="auth-card">
+      <div class="brand-mark">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="28" height="28"><rect x="7" y="10" width="14" height="28" rx="6" fill="currentColor" opacity="0.28"></rect><rect x="17" y="6" width="14" height="36" rx="7" fill="currentColor" opacity="0.58"></rect><rect x="27" y="12" width="14" height="24" rx="6" fill="currentColor"></rect></svg>
+        </div>
+        <div>
+          <h1 style="font-family:var(--font-display);font-size:var(--text-lg)">SyncSpace Cloud</h1>
+          <p class="muted" style="font-size:var(--text-sm)">Live sync across laptop and phone</p>
+        </div>
+      </div>
+      <span class="chip">Supabase-powered</span>
+      <h2>Sign in once and your changes update across all devices.</h2>
+      <p class="muted">Host this on Vercel, connect Supabase, and use email login. Every save writes to the cloud, and every open device pulls the latest data automatically.</p>
+      <div class="field"><label for="emailInput">Email</label><input id="emailInput" type="email" placeholder="you@example.com" /></div>
+      <div class="toolbar">
+        <button class="btn btn-primary" id="sendMagicLink">Send magic link</button>
+        <button class="btn btn-secondary" id="demoAccess">Open demo mode</button>
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle theme"></button>
+      </div>
+      <p class="status-line" id="authStatus">Use the same email on phone and laptop to sync everything.</p>
+    </div>
+  </section>
+
+  <div class="app" id="appShell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">
+          <div class="logo" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="28" height="28"><rect x="7" y="10" width="14" height="28" rx="6" fill="currentColor" opacity="0.28"></rect><rect x="17" y="6" width="14" height="36" rx="7" fill="currentColor" opacity="0.58"></rect><rect x="27" y="12" width="14" height="24" rx="6" fill="currentColor"></rect></svg>
+          </div>
+          <div>
+            <h1>SyncSpace</h1>
+            <p class="muted" style="font-size:var(--text-xs)">Cloud workspace</p>
+          </div>
+        </div>
+        <button class="theme-btn" id="themeToggleApp" aria-label="Toggle theme"></button>
+      </div>
+
+      <nav class="nav" aria-label="Navigation">
+        <button class="nav-link active" data-view="dashboard">Overview</button>
+        <button class="nav-link" data-view="planner">Planner</button>
+        <button class="nav-link" data-view="trackers">Trackers</button>
+        <button class="nav-link" data-view="study">Study</button>
+        <button class="nav-link" data-view="health">Health</button>
+        <button class="nav-link" data-view="finance">Finance</button>
+        <button class="nav-link" data-view="sync">Sync</button>
+        <button class="nav-link" data-view="settings">Settings</button>
+      </nav>
+
+      <div class="sidebar-card">
+        <div class="kicker"><span class="chip">Realtime</span><span class="pill" id="syncBadge">Disconnected</span></div>
+        <p id="syncText">Connect Supabase to enable live changes across all your devices.</p>
+      </div>
+
+      <div class="sidebar-card">
+        <strong>Cloud behavior</strong>
+        <p>Each change saves to your account row. Open the same app on phone and laptop, and both will stay updated with the same data.</p>
+      </div>
+    </aside>
+
+    <section class="main-shell">
+      <header class="header">
+        <div class="searchbar">
+          <button class="icon-btn" id="menuBtn" aria-label="Open menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button>
+          <input id="searchInput" placeholder="Search tasks, habits, subjects, meals, expenses" />
+        </div>
+        <div class="toolbar">
+          <button class="btn btn-secondary" id="quickAddBtn">Quick add</button>
+          <button class="btn btn-primary" id="manualSaveBtn">Save now</button>
+          <button class="btn btn-secondary" id="signOutBtn">Sign out</button>
+        </div>
+      </header>
+
+      <main class="main" id="main-content">
+        <section class="view active" id="dashboard">
+          <div class="hero">
+            <article class="hero-main">
+              <div class="eyebrow">Cloud productivity system</div>
+              <h2>Your planner, trackers, and routines now stay in sync everywhere.</h2>
+              <p>This version is built for Vercel hosting and Supabase-backed cloud sync, so when you update a task on one device, the newest data can be pulled on your other devices automatically.</p>
+              <div class="hero-actions">
+                <button class="btn btn-primary" data-jump="planner">Plan today</button>
+                <button class="btn btn-secondary" data-jump="sync">Open sync hub</button>
+              </div>
+            </article>
+            <article class="hero-side">
+              <div class="stat-line"><span>Completed tasks</span><strong id="todayTasks">0</strong></div>
+              <div class="stat-line"><span>Habit score</span><strong id="todayHabits">0%</strong></div>
+              <div class="stat-line"><span>Water intake</span><strong id="todayWater">0 / 3000 ml</strong></div>
+              <div class="stat-line"><span>Study minutes</span><strong id="todayStudy">0 min</strong></div>
+            </article>
+          </div>
+
+          <div class="metrics">
+            <article class="metric"><h3>Task completion</h3><strong id="metricTasks">0%</strong><span class="muted">Current completion rate</span></article>
+            <article class="metric"><h3>Check-in streak</h3><strong id="metricStreak">0</strong><span class="muted">Tracked days</span></article>
+            <article class="metric"><h3>Budget balance</h3><strong id="metricBalance">₹0</strong><span class="muted">Income minus expense</span></article>
+            <article class="metric"><h3>Sleep average</h3><strong id="metricSleep">0 h</strong><span class="muted">Last 7 entries</span></article>
+          </div>
+
+          <div class="grid two">
+            <article class="panel">
+              <div class="card-head"><div><h3>Top priorities</h3><p class="muted">Keep the list short and visible.</p></div><button class="btn btn-ghost" data-jump="planner">Manage</button></div>
+              <div class="card-body"><div id="priorityList" class="list"></div></div>
+            </article>
+            <article class="panel">
+              <div class="card-head"><div><h3>Consistency heatmap</h3><p class="muted">Your last 14 days.</p></div><span class="pill" id="heatLabel">0 done</span></div>
+              <div class="card-body"><div class="heatmap" id="heatmap"></div></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="planner">
+          <div class="grid two" style="margin-top:0">
+            <article class="panel">
+              <div class="card-head"><div><h3>Task planner</h3><p class="muted">Tasks, due dates, and priorities.</p></div></div>
+              <div class="card-body">
+                <form id="taskForm" class="form-grid">
+                  <div class="field"><label for="taskTitle">Task title</label><input id="taskTitle" required placeholder="Finish AP revision set" /></div>
+                  <div class="field"><label for="taskCategory">Category</label><select id="taskCategory"><option>Study</option><option>Fitness</option><option>Admin</option><option>Personal</option></select></div>
+                  <div class="field"><label for="taskDate">Due date</label><input id="taskDate" type="date" /></div>
+                  <div class="field"><label for="taskPriority">Priority</label><select id="taskPriority"><option>High</option><option>Medium</option><option>Low</option></select></div>
+                  <div class="field" style="grid-column:1 / -1"><label for="taskNotes">Notes</label><textarea id="taskNotes" placeholder="Resources, subtasks, checkpoints"></textarea></div>
+                  <div style="grid-column:1 / -1" class="toolbar"><button class="btn btn-primary" type="submit">Add task</button><button class="btn btn-secondary" type="button" id="seedTasks">Load starter set</button></div>
+                </form>
+              </div>
+            </article>
+            <article class="panel">
+              <div class="card-head"><div><h3>Today list</h3><p class="muted">Update from any device.</p></div><span class="pill" id="taskBadge">0 tasks</span></div>
+              <div class="card-body"><div id="taskList" class="list"></div></div>
+            </article>
+          </div>
+
+          <div class="grid two">
+            <article class="panel">
+              <div class="card-head"><div><h3>Calendar focus</h3><p class="muted">Monthly snapshot of due dates.</p></div></div>
+              <div class="card-body"><div class="calendar" id="calendarGrid"></div></div>
+            </article>
+            <article class="panel">
+              <div class="card-head"><div><h3>Daily note</h3><p class="muted">One clear intention for the day.</p></div></div>
+              <div class="card-body"><div class="field"><label for="dailyNote">Today’s note</label><textarea id="dailyNote" placeholder="What matters most today?"></textarea></div><div class="toolbar" style="margin-top:var(--space-4)"><button class="btn btn-primary" id="saveNoteBtn">Save note</button></div></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="trackers">
+          <div class="grid three" style="margin-top:0">
+            <article class="panel"><div class="card-head"><div><h3>Habit tracker</h3><p class="muted">Daily consistency loop.</p></div></div><div class="card-body"><form id="habitForm" class="toolbar"><input id="habitName" style="flex:1;min-width:12rem" placeholder="Add a habit" /><button class="btn btn-primary" type="submit">Add</button></form><div id="habitList" class="list" style="margin-top:var(--space-4)"></div></div></article>
+            <article class="panel"><div class="card-head"><div><h3>Water tracker</h3><p class="muted">Hydration target.</p></div><span class="pill" id="waterPill">0%</span></div><div class="card-body"><div class="progress"><span id="waterBar"></span></div><div class="toolbar" style="margin-top:var(--space-4)"><button class="btn btn-secondary" data-water="250">+250 ml</button><button class="btn btn-secondary" data-water="500">+500 ml</button><button class="btn btn-secondary" id="resetWaterBtn">Reset</button></div></div></article>
+            <article class="panel"><div class="card-head"><div><h3>Mood tracker</h3><p class="muted">Quick emotional check-in.</p></div></div><div class="card-body"><div class="toolbar" id="moodButtons"><button class="btn btn-secondary" data-mood="Great">Great</button><button class="btn btn-secondary" data-mood="Good">Good</button><button class="btn btn-secondary" data-mood="Okay">Okay</button><button class="btn btn-secondary" data-mood="Low">Low</button></div><p class="muted" style="margin-top:var(--space-4)">Current mood: <strong id="moodCurrent">Not logged</strong></p></div></article>
+          </div>
+
+          <div class="split">
+            <article class="panel"><div class="card-head"><div><h3>Sleep log</h3><p class="muted">Recovery tracking.</p></div></div><div class="card-body"><form id="sleepForm" class="toolbar"><input id="sleepHours" type="number" min="0" step="0.25" placeholder="Hours slept" /><button class="btn btn-primary" type="submit">Save</button></form><table class="table" style="margin-top:var(--space-4)"><thead><tr><th>Date</th><th>Hours</th></tr></thead><tbody id="sleepTable"></tbody></table></div></article>
+            <article class="panel"><div class="card-head"><div><h3>Screen time + deep work</h3><p class="muted">Measure focus quality.</p></div></div><div class="card-body"><form id="focusForm" class="form-grid"><div class="field"><label for="deepWork">Deep work minutes</label><input id="deepWork" type="number" min="0" /></div><div class="field"><label for="screenTime">Screen time minutes</label><input id="screenTime" type="number" min="0" /></div><div><button class="btn btn-primary" type="submit">Save log</button></div></form><div class="sidebar-card" style="margin-top:var(--space-4)" id="focusBox"></div></div></article>
+          </div>
+        </section>
+
+        <section class="view" id="study">
+          <div class="grid two" style="margin-top:0">
+            <article class="panel"><div class="card-head"><div><h3>Study tracker</h3><p class="muted">Subjects, sessions, and revision.</p></div></div><div class="card-body"><form id="studyForm" class="form-grid"><div class="field"><label for="subjectName">Subject</label><input id="subjectName" placeholder="Physics" /></div><div class="field"><label for="studyMinutes">Minutes</label><input id="studyMinutes" type="number" min="0" placeholder="90" /></div><div class="field"><label for="studyType">Session type</label><select id="studyType"><option>Learning</option><option>Revision</option><option>Practice</option><option>Mock test</option></select></div><div class="field"><label for="studyTopic">Topic</label><input id="studyTopic" placeholder="Electrostatics" /></div><div><button class="btn btn-primary" type="submit">Log session</button></div></form><table class="table" style="margin-top:var(--space-4)"><thead><tr><th>Subject</th><th>Minutes</th><th>Type</th><th>Topic</th></tr></thead><tbody id="studyTable"></tbody></table></div></article>
+            <article class="panel"><div class="card-head"><div><h3>Exam countdowns</h3><p class="muted">Important deadlines stay visible.</p></div></div><div class="card-body"><form id="examForm" class="toolbar"><input id="examName" placeholder="JEE mock" /><input id="examDate" type="date" /><button class="btn btn-primary" type="submit">Add exam</button></form><div class="list" style="margin-top:var(--space-4)" id="examList"></div></div></article>
+          </div>
+        </section>
+
+        <section class="view" id="health">
+          <div class="grid two" style="margin-top:0">
+            <article class="panel"><div class="card-head"><div><h3>Workout tracker</h3><p class="muted">Sessions and notes.</p></div></div><div class="card-body"><form id="workoutForm" class="form-grid"><div class="field"><label for="workoutDay">Split</label><input id="workoutDay" placeholder="Leg day" /></div><div class="field"><label for="workoutDuration">Minutes</label><input id="workoutDuration" type="number" min="0" /></div><div class="field" style="grid-column:1 / -1"><label for="workoutNotes">Notes</label><textarea id="workoutNotes" placeholder="PRs, cardio, intensity"></textarea></div><div><button class="btn btn-primary" type="submit">Save workout</button></div></form><div id="workoutList" class="list" style="margin-top:var(--space-4)"></div></div></article>
+            <article class="panel"><div class="card-head"><div><h3>Nutrition tracker</h3><p class="muted">Meals and protein count.</p></div></div><div class="card-body"><form id="mealForm" class="form-grid"><div class="field"><label for="mealName">Meal</label><input id="mealName" placeholder="Protein oats" /></div><div class="field"><label for="mealProtein">Protein (g)</label><input id="mealProtein" type="number" min="0" /></div><div><button class="btn btn-primary" type="submit">Add meal</button></div></form><div class="sidebar-card" style="margin-top:var(--space-4)"><strong>Total protein today: <span id="proteinTotal">0 g</span></strong></div><div id="mealList" class="list" style="margin-top:var(--space-4)"></div></div></article>
+          </div>
+        </section>
+
+        <section class="view" id="finance">
+          <div class="grid two" style="margin-top:0">
+            <article class="panel"><div class="card-head"><div><h3>Expense tracker</h3><p class="muted">Budget and spending.</p></div></div><div class="card-body"><form id="expenseForm" class="form-grid"><div class="field"><label for="expenseName">Entry</label><input id="expenseName" placeholder="Running shoes" /></div><div class="field"><label for="expenseAmount">Amount (₹)</label><input id="expenseAmount" type="number" min="0" /></div><div class="field"><label for="expenseType">Type</label><select id="expenseType"><option>Expense</option><option>Income</option></select></div><div class="field"><label for="expenseCategory">Category</label><input id="expenseCategory" placeholder="Fitness" /></div><div><button class="btn btn-primary" type="submit">Save entry</button></div></form><table class="table" style="margin-top:var(--space-4)"><thead><tr><th>Name</th><th>Category</th><th>Type</th><th>Amount</th></tr></thead><tbody id="expenseTable"></tbody></table></div></article>
+            <article class="panel"><div class="card-head"><div><h3>Budget snapshot</h3><p class="muted">See your overall balance.</p></div></div><div class="card-body"><div class="list"><div class="stat-line"><span>Total income</span><strong id="incomeTotal">₹0</strong></div><div class="stat-line"><span>Total expense</span><strong id="expenseTotal">₹0</strong></div><div class="stat-line"><span>Net balance</span><strong id="balanceTotal">₹0</strong></div></div></div></article>
+          </div>
+        </section>
+
+        <section class="view" id="sync">
+          <div class="grid two" style="margin-top:0">
+            <article class="panel"><div class="card-head"><div><h3>Live sync status</h3><p class="muted">Connection between devices and cloud.</p></div></div><div class="card-body"><div class="list"><div class="device-row"><span>Signed-in email</span><strong id="emailBadge">-</strong></div><div class="device-row"><span>Last cloud save</span><strong id="lastSaveText">Not yet</strong></div><div class="device-row"><span>Last cloud update seen</span><strong id="lastSeenText">Not yet</strong></div><div class="device-row"><span>Realtime status</span><strong id="realtimeText">Waiting</strong></div></div></div></article>
+            <article class="panel"><div class="card-head"><div><h3>Setup checklist</h3><p class="muted">Do this once after deployment.</p></div></div><div class="card-body"><div class="list"><div class="device-row"><span>1. Create a Supabase project.</span></div><div class="device-row"><span>2. Add your URL and anon key inside the script config.</span></div><div class="device-row"><span>3. Run the SQL from the setup file I included.</span></div><div class="device-row"><span>4. Deploy to Vercel and sign in with the same email everywhere.</span></div></div></div></article>
+          </div>
+        </section>
+
+        <section class="view" id="settings">
+          <div class="grid two" style="margin-top:0">
+            <article class="panel"><div class="card-head"><div><h3>Targets</h3><p class="muted">Tune the app to your routine.</p></div></div><div class="card-body"><form id="settingsForm" class="form-grid"><div class="field"><label for="targetWater">Daily water target (ml)</label><input id="targetWater" type="number" min="500" step="100" /></div><div class="field"><label for="targetSleep">Sleep target (hours)</label><input id="targetSleep" type="number" min="1" step="0.5" /></div><div class="field"><label for="targetStudy">Study target (min)</label><input id="targetStudy" type="number" min="0" step="15" /></div><div class="field"><label for="targetProtein">Protein target (g)</label><input id="targetProtein" type="number" min="0" step="5" /></div><div><button class="btn btn-primary" type="submit">Save settings</button></div></form></div></article>
+            <article class="panel"><div class="card-head"><div><h3>Data tools</h3><p class="muted">Useful actions for testing and recovery.</p></div></div><div class="card-body"><div class="list"><button class="btn btn-secondary" id="loadDemoBtn">Load demo data</button><button class="btn btn-secondary" id="exportJsonBtn">Export JSON backup</button><button class="btn btn-danger" id="clearDataBtn">Reset local state</button></div></div></article>
+          </div>
+        </section>
+      </main>
+
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <button class="mobile-link active" data-view="dashboard">Home</button>
+        <button class="mobile-link" data-view="planner">Plan</button>
+        <button class="mobile-link" data-view="trackers">Track</button>
+        <button class="mobile-link" data-view="study">Study</button>
+        <button class="mobile-link" data-view="sync">Sync</button>
+      </nav>
+      <button class="fab" id="fabBtn" aria-label="Quick add">+</button>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+    const SUPABASE_URL = 'PASTE_YOUR_SUPABASE_URL_HERE';
+    const SUPABASE_ANON_KEY = 'PASTE_YOUR_SUPABASE_ANON_KEY_HERE';
+    const ENABLE_DEMO_WITHOUT_SUPABASE = true;
+
+    const $ = (s,p=document) => p.querySelector(s);
+    const $$ = (s,p=document) => [...p.querySelectorAll(s)];
+    const toast = (msg) => { const el = $('#toast'); el.textContent = msg; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),2200); };
+    const uid = () => Math.random().toString(36).slice(2,9);
+    const todayISO = () => new Date().toISOString().slice(0,10);
+    const fmtCurrency = n => new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(Number(n||0));
+    const daysBetween = dateStr => Math.ceil((new Date(dateStr) - new Date(new Date().toDateString())) / 86400000);
+
+    const emptyState = () => ({
+      tasks: [], habits: [], water: 0, mood: '', sleepLogs: [], focusLog: { deepWork: 0, screenTime: 0 }, studyLogs: [], exams: [], workouts: [], meals: [], expenses: [],
+      notes: { [todayISO()]: '' }, settings: { water: 3000, sleep: 8, study: 180, protein: 120 }, history: [], meta: { lastSaveAt: null, lastSyncedAt: null }
+    });
+
+    let appState = emptyState();
+    let supabase = null;
+    let currentUser = null;
+    let autosaveTimer = null;
+    let demoMode = false;
+
+    function setTheme(initial){
+      const paintBtn = (btn, current) => { if (!btn) return; btn.innerHTML = current === 'dark' ? '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>' : '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>'; };
+      let current = initial || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', current);
+      const update = () => { paintBtn($('#themeToggle'), current); paintBtn($('#themeToggleApp'), current); };
+      update();
+      ['#themeToggle','#themeToggleApp'].forEach(sel => { const btn = $(sel); if (btn) btn.onclick = () => { current = current === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', current); update(); }; });
+    }
+
+    function setAuthVisible(signedIn){
+      $('#authShell').hidden = signedIn;
+      $('#appShell').hidden = !signedIn;
+    }
+
+    function goToView(id){
+      $$('.view').forEach(v => v.classList.toggle('active', v.id === id));
+      $$('.nav-link,.mobile-link').forEach(b => b.classList.toggle('active', b.dataset.view === id));
+      $('#sidebar').classList.remove('open');
+    }
+
+    function saveDailyCheckin(){
+      const entry = { date: todayISO(), water: appState.water, habitsDone: appState.habits.filter(h=>h.done).length, tasksDone: appState.tasks.filter(t=>t.done).length, mood: appState.mood };
+      const i = appState.history.findIndex(x => x.date === entry.date);
+      if (i >= 0) appState.history[i] = entry; else appState.history.push(entry);
+    }
+
+    function renderTasks(filter=''){
+      const list = $('#taskList'); const priority = $('#priorityList');
+      list.innerHTML = ''; priority.innerHTML = '';
+      const filtered = appState.tasks.filter(t => [t.title,t.notes,t.category,t.priority].join(' ').toLowerCase().includes(filter));
+      if (!filtered.length) list.innerHTML = '<div class="muted">No tasks yet. Add one or load the starter set.</div>';
+      filtered.forEach(task => {
+        const row = document.createElement('div'); row.className = 'task-item';
+        row.innerHTML = `<input type="checkbox" ${task.done?'checked':''} aria-label="Complete task"><div><strong>${task.title}</strong><p class="muted" style="font-size:var(--text-xs)">${task.category} • ${task.priority}${task.date ? ' • ' + task.date : ''}</p>${task.notes ? `<p class="muted">${task.notes}</p>` : ''}</div><button class="btn btn-ghost">Delete</button>`;
+        row.querySelector('input').onchange = e => { task.done = e.target.checked; scheduleSave(); renderAll(); };
+        row.querySelector('button').onclick = () => { appState.tasks = appState.tasks.filter(t => t.id !== task.id); scheduleSave(); renderAll(); };
+        list.appendChild(row);
+      });
+      const top = [...appState.tasks].sort((a,b)=>(a.done - b.done) || ({High:0,Medium:1,Low:2}[a.priority]-({High:0,Medium:1,Low:2}[b.priority]))).slice(0,4);
+      if (!top.length) priority.innerHTML = '<div class="muted">Your short priority list appears here.</div>';
+      top.forEach(task => { const row = document.createElement('div'); row.className = 'task-item'; row.innerHTML = `<div>${task.done?'✓':'•'}</div><div><strong>${task.title}</strong><p class="muted" style="font-size:var(--text-xs)">${task.priority} priority</p></div><span class="pill">${task.category}</span>`; priority.appendChild(row); });
+      $('#taskBadge').textContent = `${appState.tasks.length} tasks`;
+    }
+
+    function renderHabits(){
+      const list = $('#habitList'); list.innerHTML='';
+      if (!appState.habits.length) list.innerHTML = '<div class="muted">Add habits like reading, journaling, stretching, or zero-distraction study starts.</div>';
+      appState.habits.forEach(h => {
+        const row = document.createElement('div'); row.className = 'habit-item';
+        row.innerHTML = `<input type="checkbox" ${h.done?'checked':''}><div><strong>${h.name}</strong><p class="muted" style="font-size:var(--text-xs)">Daily habit</p></div><button class="btn btn-ghost">Delete</button>`;
+        row.querySelector('input').onchange = e => { h.done = e.target.checked; scheduleSave(); renderAll(); };
+        row.querySelector('button').onclick = () => { appState.habits = appState.habits.filter(x => x.id !== h.id); scheduleSave(); renderAll(); };
+        list.appendChild(row);
+      });
+    }
+
+    function renderWater(){ const pct = Math.min(100, Math.round((appState.water / appState.settings.water) * 100 || 0)); $('#waterBar').style.width = pct + '%'; $('#waterPill').textContent = pct + '%'; $('#todayWater').textContent = `${appState.water} / ${appState.settings.water} ml`; }
+    function renderMood(){ $('#moodCurrent').textContent = appState.mood || 'Not logged'; }
+    function renderSleep(){ const tb = $('#sleepTable'); tb.innerHTML=''; if(!appState.sleepLogs.length) tb.innerHTML='<tr><td colspan="2" class="muted">No sleep entries yet.</td></tr>'; [...appState.sleepLogs].slice().reverse().forEach(l=>{ const tr=document.createElement('tr'); tr.innerHTML=`<td>${l.date}</td><td>${l.hours} h</td>`; tb.appendChild(tr); }); const recent=appState.sleepLogs.slice(-7); const avg=recent.length?(recent.reduce((a,b)=>a+Number(b.hours),0)/recent.length):0; $('#metricSleep').textContent=`${avg.toFixed(1)} h`; }
+    function renderFocus(){ $('#focusBox').innerHTML = `<strong>Deep work: ${appState.focusLog.deepWork} min</strong><p>Screen time: ${appState.focusLog.screenTime} min</p><p class="muted">Aim to protect your highest-value work blocks.</p>`; }
+    function renderStudy(){ const tb=$('#studyTable'); tb.innerHTML=''; if(!appState.studyLogs.length) tb.innerHTML='<tr><td colspan="4" class="muted">No study sessions logged yet.</td></tr>'; [...appState.studyLogs].slice().reverse().forEach(l=>{ const tr=document.createElement('tr'); tr.innerHTML=`<td>${l.subject}</td><td>${l.minutes}</td><td>${l.type}</td><td>${l.topic}</td>`; tb.appendChild(tr); }); const total=appState.studyLogs.reduce((a,b)=>a+Number(b.minutes||0),0); $('#todayStudy').textContent=`${total} min`; const list=$('#examList'); list.innerHTML=''; if(!appState.exams.length) list.innerHTML='<div class="muted">Add your next exam deadlines here.</div>'; appState.exams.forEach(ex=>{ const d=daysBetween(ex.date); const row=document.createElement('div'); row.className='entry-row'; row.innerHTML=`<div>⏱</div><div><strong>${ex.name}</strong><p class="muted" style="font-size:var(--text-xs)">${ex.date}</p></div><span class="pill">${d >= 0 ? d + ' days' : 'Passed'}</span>`; list.appendChild(row); }); }
+    function renderHealth(){ const workouts=$('#workoutList'); workouts.innerHTML=''; if(!appState.workouts.length) workouts.innerHTML='<div class="muted">Workout entries will show here.</div>'; [...appState.workouts].slice().reverse().forEach(w=>{ const row=document.createElement('div'); row.className='entry-row'; row.innerHTML=`<div>🏋️</div><div><strong>${w.day}</strong><p class="muted" style="font-size:var(--text-xs)">${w.duration} min</p><p class="muted">${w.notes||''}</p></div><span class="pill">Workout</span>`; workouts.appendChild(row); }); const meals=$('#mealList'); meals.innerHTML=''; if(!appState.meals.length) meals.innerHTML='<div class="muted">Meal entries will show here.</div>'; [...appState.meals].slice().reverse().forEach(m=>{ const row=document.createElement('div'); row.className='entry-row'; row.innerHTML=`<div>🍽</div><div><strong>${m.name}</strong><p class="muted" style="font-size:var(--text-xs)">${m.protein} g protein</p></div><span class="pill">Meal</span>`; meals.appendChild(row); }); $('#proteinTotal').textContent=`${appState.meals.reduce((a,b)=>a+Number(b.protein||0),0)} g`; }
+    function renderFinance(){ const tb=$('#expenseTable'); tb.innerHTML=''; if(!appState.expenses.length) tb.innerHTML='<tr><td colspan="4" class="muted">No finance entries yet.</td></tr>'; [...appState.expenses].slice().reverse().forEach(x=>{ const tr=document.createElement('tr'); tr.innerHTML=`<td>${x.name}</td><td>${x.category}</td><td>${x.type}</td><td>${fmtCurrency(x.amount)}</td>`; tb.appendChild(tr); }); const income=appState.expenses.filter(x=>x.type==='Income').reduce((a,b)=>a+Number(b.amount||0),0); const expense=appState.expenses.filter(x=>x.type==='Expense').reduce((a,b)=>a+Number(b.amount||0),0); const balance=income-expense; $('#incomeTotal').textContent=fmtCurrency(income); $('#expenseTotal').textContent=fmtCurrency(expense); $('#balanceTotal').textContent=fmtCurrency(balance); $('#metricBalance').textContent=fmtCurrency(balance); }
+    function renderCalendar(){ const grid=$('#calendarGrid'); grid.innerHTML=''; const now=new Date(); const year=now.getFullYear(), month=now.getMonth(); const first=new Date(year,month,1); const start=first.getDay(); const days=new Date(year,month+1,0).getDate(); ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(d=>{ const el=document.createElement('div'); el.className='muted'; el.style.fontSize='var(--text-xs)'; el.textContent=d; grid.appendChild(el); }); for(let i=0;i<start;i++){ grid.appendChild(document.createElement('div')); } for(let d=1;d<=days;d++){ const iso=new Date(year,month,d).toISOString().slice(0,10); const count=appState.tasks.filter(t=>t.date===iso).length; const cell=document.createElement('div'); cell.className=`cell ${d===now.getDate()?'today':''}`; cell.innerHTML=`<strong>${d}</strong><span class="muted" style="font-size:var(--text-xs)">${count ? count + ' task' + (count>1?'s':'') : 'Clear'}</span>`; grid.appendChild(cell); }}
+    function renderDashboard(){ const tasksDone=appState.tasks.filter(t=>t.done).length; const taskPct=appState.tasks.length?Math.round((tasksDone/appState.tasks.length)*100):0; const habitPct=appState.habits.length?Math.round((appState.habits.filter(h=>h.done).length/appState.habits.length)*100):0; $('#todayTasks').textContent=tasksDone; $('#todayHabits').textContent=`${habitPct}%`; $('#metricTasks').textContent=`${taskPct}%`; const streak=[...appState.history].sort((a,b)=>a.date.localeCompare(b.date)).reduce((acc,cur)=>((cur.habitsDone||cur.tasksDone||cur.water)?acc+1:acc),0); $('#metricStreak').textContent=streak; const heat=[]; for(let i=13;i>=0;i--){ const d=new Date(); d.setDate(d.getDate()-i); const iso=d.toISOString().slice(0,10); const found=appState.history.find(h=>h.date===iso); heat.push({day:iso.slice(8),done:!!found && (found.tasksDone>0 || found.habitsDone>0 || found.water>0)}); } const wrap=$('#heatmap'); wrap.innerHTML=''; heat.forEach(x=>{ const el=document.createElement('div'); el.className=`heat ${x.done?'done':''}`; el.textContent=x.day; wrap.appendChild(el); }); $('#heatLabel').textContent=`${heat.filter(x=>x.done).length} done`; }
+    function renderSyncStatus(){ $('#emailBadge').textContent=currentUser?.email || (demoMode ? 'demo@local' : '-'); $('#lastSaveText').textContent=appState.meta.lastSaveAt ? new Date(appState.meta.lastSaveAt).toLocaleString('en-IN') : 'Not yet'; $('#lastSeenText').textContent=appState.meta.lastSyncedAt ? new Date(appState.meta.lastSyncedAt).toLocaleString('en-IN') : 'Not yet'; $('#syncBadge').textContent = demoMode ? 'Demo mode' : (supabase ? 'Connected' : 'Disconnected'); $('#syncText').textContent = demoMode ? 'Demo mode is local only. Replace the config to enable live sync.' : (supabase ? 'Supabase is connected. Changes can sync across signed-in devices.' : 'Connect Supabase to enable live changes across all devices.'); }
+    function renderSettings(){ $('#targetWater').value=appState.settings.water; $('#targetSleep').value=appState.settings.sleep; $('#targetStudy').value=appState.settings.study; $('#targetProtein').value=appState.settings.protein; $('#dailyNote').value=appState.notes[todayISO()] || ''; }
+    function renderAll(filter=''){ saveDailyCheckin(); renderTasks(filter); renderHabits(); renderWater(); renderMood(); renderSleep(); renderFocus(); renderStudy(); renderHealth(); renderFinance(); renderCalendar(); renderDashboard(); renderSyncStatus(); renderSettings(); }
+
+    async function saveRemote(forceToast=false){
+      if (demoMode || !supabase || !currentUser) { if (forceToast) toast('Saved locally in demo mode'); return; }
+      appState.meta.lastSaveAt = new Date().toISOString();
+      const payload = { user_id: currentUser.id, data: appState, updated_at: appState.meta.lastSaveAt };
+      const { error } = await supabase.from('user_productivity_state').upsert(payload, { onConflict: 'user_id' });
+      if (error) { toast('Cloud save failed'); return; }
+      renderSyncStatus();
+      if (forceToast) toast('Saved to cloud');
+    }
+
+    function scheduleSave(){ renderSyncStatus(); clearTimeout(autosaveTimer); autosaveTimer = setTimeout(()=>saveRemote(false), 700); }
+
+    async function loadRemote(){
+      if (!supabase || !currentUser) return;
+      const { data, error } = await supabase.from('user_productivity_state').select('data, updated_at').eq('user_id', currentUser.id).maybeSingle();
+      if (error) { toast('Could not load cloud data'); return; }
+      if (data?.data) { appState = data.data; appState.meta ||= {}; appState.meta.lastSyncedAt = new Date().toISOString(); }
+      renderAll();
+    }
+
+    async function setupRealtime(){
+      if (!supabase || !currentUser) return;
+      $('#realtimeText').textContent = 'Live';
+      supabase.channel('syncspace-' + currentUser.id)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'user_productivity_state', filter: `user_id=eq.${currentUser.id}` }, payload => {
+          if (!payload?.new?.data) return;
+          appState = payload.new.data;
+          appState.meta ||= {};
+          appState.meta.lastSyncedAt = new Date().toISOString();
+          renderAll();
+          toast('New cloud changes loaded');
+        })
+        .subscribe();
+    }
+
+    async function initSupabase(){
+      if (!SUPABASE_URL.startsWith('http') || SUPABASE_ANON_KEY.includes('PASTE_')) { $('#authStatus').textContent = 'Supabase config is missing. Use demo mode now, then paste your keys later.'; return; }
+      supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+      const { data: { session } } = await supabase.auth.getSession();
+      currentUser = session?.user || null;
+      if (currentUser) { setAuthVisible(true); await loadRemote(); await setupRealtime(); }
+      supabase.auth.onAuthStateChange(async (_event, sessionData) => {
+        currentUser = sessionData?.user || null;
+        if (currentUser) { demoMode = false; setAuthVisible(true); await loadRemote(); await setupRealtime(); } else { setAuthVisible(false); }
+      });
+    }
+
+    function openDemo(){ demoMode = true; currentUser = { email: 'demo@local', id: 'demo-user' }; setAuthVisible(true); renderAll(); toast('Demo mode opened'); }
+    async function sendMagicLink(){ if (!supabase) return toast('Add Supabase config first'); const email = $('#emailInput').value.trim(); if (!email) return toast('Enter your email'); const { error } = await supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: window.location.origin + window.location.pathname } }); if (error) return toast('Could not send link'); $('#authStatus').textContent = 'Magic link sent. Open it on this device to sign in.'; }
+    async function signOut(){ if (demoMode) { demoMode = false; currentUser = null; appState = emptyState(); setAuthVisible(false); renderAll(); return; } if (supabase) await supabase.auth.signOut(); }
+
+    function loadDemoData(){
+      appState = emptyState();
+      appState.tasks = [
+        { id: uid(), title:'Finish calculus assignment', category:'Study', date: todayISO(), priority:'High', notes:'Complete integration sheet', done:false },
+        { id: uid(), title:'Gym push workout', category:'Fitness', date: todayISO(), priority:'Medium', notes:'Track dumbbell press PR', done:true },
+        { id: uid(), title:'Reply to internship mail', category:'Admin', date: todayISO(), priority:'High', notes:'Attach updated CV', done:false }
+      ];
+      appState.habits = [{ id: uid(), name:'Read 20 minutes', done:true },{ id: uid(), name:'No phone in first study block', done:false },{ id: uid(), name:'Stretch 10 minutes', done:true }];
+      appState.water = 1750; appState.mood = 'Good';
+      appState.sleepLogs = [{ date: todayISO(), hours: 7.5 },{ date: new Date(Date.now()-86400000).toISOString().slice(0,10), hours: 8 }];
+      appState.focusLog = { deepWork: 140, screenTime: 190 };
+      appState.studyLogs = [{ subject:'Math', minutes:90, type:'Practice', topic:'Coordinate geometry' },{ subject:'Physics', minutes:60, type:'Revision', topic:'Electrostatics' }];
+      appState.exams = [{ name:'Mock Test', date:new Date(Date.now()+9*86400000).toISOString().slice(0,10) },{ name:'School Test', date:new Date(Date.now()+18*86400000).toISOString().slice(0,10) }];
+      appState.workouts = [{ day:'Push day', duration:72, notes:'Strong triceps finisher' }];
+      appState.meals = [{ name:'Paneer bowl', protein:32 },{ name:'Protein shake', protein:24 }];
+      appState.expenses = [{ name:'Books', category:'Education', type:'Expense', amount:1200 },{ name:'Pocket money', category:'Family', type:'Income', amount:3000 }];
+      appState.notes[todayISO()] = 'Main goal: finish the hardest work before lunch.';
+      scheduleSave(); renderAll(); toast('Demo data loaded');
+    }
+
+    function exportJson(){ const blob = new Blob([JSON.stringify(appState,null,2)], { type:'application/json' }); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`syncspace-cloud-backup-${todayISO()}.json`; a.click(); URL.revokeObjectURL(a.href); toast('Backup exported'); }
+
+    document.addEventListener('click', e => {
+      const nav = e.target.closest('[data-view]'); if (nav) goToView(nav.dataset.view);
+      const jump = e.target.closest('[data-jump]'); if (jump) goToView(jump.dataset.jump);
+      const water = e.target.closest('[data-water]'); if (water) { appState.water += Number(water.dataset.water); scheduleSave(); renderAll(); }
+      const mood = e.target.closest('[data-mood]'); if (mood) { appState.mood = mood.dataset.mood; scheduleSave(); renderAll(); toast('Mood updated'); }
+    });
+
+    $('#taskForm').onsubmit = e => { e.preventDefault(); appState.tasks.unshift({ id: uid(), title: $('#taskTitle').value.trim(), category: $('#taskCategory').value, date: $('#taskDate').value, priority: $('#taskPriority').value, notes: $('#taskNotes').value.trim(), done:false }); e.target.reset(); scheduleSave(); renderAll(); toast('Task added'); };
+    $('#habitForm').onsubmit = e => { e.preventDefault(); const name = $('#habitName').value.trim(); if (!name) return; appState.habits.push({ id: uid(), name, done:false }); e.target.reset(); scheduleSave(); renderAll(); toast('Habit added'); };
+    $('#sleepForm').onsubmit = e => { e.preventDefault(); const hours = Number($('#sleepHours').value||0); if (!hours) return; appState.sleepLogs.push({ date: todayISO(), hours }); e.target.reset(); scheduleSave(); renderAll(); toast('Sleep logged'); };
+    $('#focusForm').onsubmit = e => { e.preventDefault(); appState.focusLog = { deepWork: Number($('#deepWork').value||0), screenTime: Number($('#screenTime').value||0) }; e.target.reset(); scheduleSave(); renderAll(); toast('Focus log saved'); };
+    $('#studyForm').onsubmit = e => { e.preventDefault(); appState.studyLogs.push({ subject: $('#subjectName').value.trim(), minutes: Number($('#studyMinutes').value||0), type: $('#studyType').value, topic: $('#studyTopic').value.trim() }); e.target.reset(); scheduleSave(); renderAll(); toast('Study session logged'); };
+    $('#examForm').onsubmit = e => { e.preventDefault(); appState.exams.push({ name: $('#examName').value.trim(), date: $('#examDate').value }); e.target.reset(); scheduleSave(); renderAll(); toast('Exam added'); };
+    $('#workoutForm').onsubmit = e => { e.preventDefault(); appState.workouts.push({ day: $('#workoutDay').value.trim(), duration: Number($('#workoutDuration').value||0), notes: $('#workoutNotes').value.trim() }); e.target.reset(); scheduleSave(); renderAll(); toast('Workout saved'); };
+    $('#mealForm').onsubmit = e => { e.preventDefault(); appState.meals.push({ name: $('#mealName').value.trim(), protein: Number($('#mealProtein').value||0) }); e.target.reset(); scheduleSave(); renderAll(); toast('Meal added'); };
+    $('#expenseForm').onsubmit = e => { e.preventDefault(); appState.expenses.push({ name: $('#expenseName').value.trim(), amount: Number($('#expenseAmount').value||0), type: $('#expenseType').value, category: $('#expenseCategory').value.trim() }); e.target.reset(); scheduleSave(); renderAll(); toast('Finance entry saved'); };
+    $('#settingsForm').onsubmit = e => { e.preventDefault(); appState.settings = { water:Number($('#targetWater').value||3000), sleep:Number($('#targetSleep').value||8), study:Number($('#targetStudy').value||180), protein:Number($('#targetProtein').value||120) }; scheduleSave(); renderAll(); toast('Targets saved'); };
+    $('#saveNoteBtn').onclick = () => { appState.notes[todayISO()] = $('#dailyNote').value; scheduleSave(); renderAll(); toast('Note saved'); };
+    $('#manualSaveBtn').onclick = () => saveRemote(true);
+    $('#signOutBtn').onclick = signOut;
+    $('#sendMagicLink').onclick = sendMagicLink;
+    $('#demoAccess').onclick = () => { if (ENABLE_DEMO_WITHOUT_SUPABASE) openDemo(); };
+    $('#seedTasks').onclick = loadDemoData;
+    $('#loadDemoBtn').onclick = loadDemoData;
+    $('#exportJsonBtn').onclick = exportJson;
+    $('#clearDataBtn').onclick = () => { appState = emptyState(); scheduleSave(); renderAll(); toast('Local state reset'); };
+    $('#quickAddBtn').onclick = () => goToView('planner');
+    $('#fabBtn').onclick = () => goToView('planner');
+    $('#menuBtn').onclick = () => $('#sidebar').classList.toggle('open');
+    $('#resetWaterBtn').onclick = () => { appState.water = 0; scheduleSave(); renderAll(); };
+    $('#searchInput').addEventListener('input', e => renderAll(e.target.value.trim().toLowerCase()));
+
+    setTheme();
+    renderAll();
+    initSupabase();
+  </script>
+</body>
+</html>
